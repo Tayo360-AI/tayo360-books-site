@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://books.tayo360.com/sitemap.xml
