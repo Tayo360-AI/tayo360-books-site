@@ -7,3 +7,6 @@ Public website for **Tayo360 Books** — *Zainah and Laila's Arabic Journey*, A 
 - Do not add secrets, customer data or internal documents to this public repository.
 
 © Tayo360. All rights reserved. Text, design and book content may not be reused without permission.
+
+## Deployment
+Connected to Vercel project `tayo360-books`. Every push to `main` deploys automatically.
