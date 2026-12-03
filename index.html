@@ -82,6 +82,16 @@ header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
 .buybar.show{transform:none}.buybar .t{font:600 14px Poppins,sans-serif;line-height:1.25}.buybar .t b{display:block;font-size:18px;color:#f9a825}
 .buybar a{background:#f9a825;color:#1b1b1b;font:700 15px Poppins,sans-serif;padding:12px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
 body{padding-bottom:72px}body:has(.buybar.show) .wa{bottom:86px}}
+.lookgrid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin-top:22px}
+.lk{flex:0 0 clamp(200px,24vw,260px);scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;cursor:zoom-in;font:inherit;color:inherit}
+.lk img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.06);transition:transform .2s}
+.lk:hover img,.lk:focus-visible img{transform:translateY(-4px)}
+.lk span{display:block;margin-top:10px;font-size:14px;line-height:1.4;color:#4b5b4f}.lk span b{display:block;color:#1b5e20;font:600 15px Poppins,sans-serif}
+#lookbox{border:0;border-radius:12px;padding:12px;max-width:min(92vw,760px);max-height:94vh;background:#fff}
+#lookbox::backdrop{background:rgba(10,30,12,.75)}
+#lookbox img{display:block;max-width:100%;max-height:82vh;margin:auto}
+#lookbox p{text-align:center;font-size:14px;margin-top:8px;color:#4b5b4f}
+#lookbox .x{position:absolute;top:6px;right:10px;border:0;background:#1b5e20;color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
 /* sections */
 .alt{background:var(--paper)}
 .lead{font-size:18px;color:var(--soft);max-width:62ch}
@@ -195,7 +205,7 @@ footer h3{color:#fff;font-size:16px}footer a{color:#fff}
 <div class="price"><b>$15.99</b><s>$18.99</s><span>166 pages · 8.5 × 11 in</span></div>
 <div class="ctas">
 <a class="btn primary" id="buyTop" href="#">Buy now – $15.99</a>
-<a class="btn ghost" href="#inside">See what’s inside</a>
+<a class="btn ghost" href="#look">Look inside</a>
 </div>
 <p class="note" id="payNote">Secure checkout by Stripe · card, Apple Pay or Google Pay · US shipping $4.99 or free local pickup in Minnesota.</p>
 </div>
@@ -210,6 +220,13 @@ footer h3{color:#fff;font-size:16px}footer a{color:#fff}
 <p class="lead">Every one of the 28 Arabic letters follows a clear routine, so children always know what comes next and parents always know how to help.</p>
 <div class="steps" id="steps"></div>
 </div></section>
+
+<section class="band alt" id="look"><div class="wrap">
+<h2>Look inside</h2>
+<p class="lead">Real pages from the book. One full lesson (Baa, pages A–D), a review page, the Parent Guide and the Alphabet Train. Tap a page to see it larger.</p>
+<div class="lookgrid"><button class="lk" type="button" data-src="/media/look/p24.webp" data-cap="Lesson page A: Meet the letter: trace with a finger, then colour (page 24)"><img src="/media/look/p24.webp" loading="lazy" width="1000" height="1294" alt="Page 24 of the book: Lesson page A. Meet the letter: trace with a finger, then colour"><span><b>Lesson page A</b>Meet the letter: trace with a finger, then colour</span></button><button class="lk" type="button" data-src="/media/look/p25.webp" data-cap="Lesson page B: Trace with me: numbered steps and a start dot (page 25)"><img src="/media/look/p25.webp" loading="lazy" width="1000" height="1294" alt="Page 25 of the book: Lesson page B. Trace with me: numbered steps and a start dot"><span><b>Lesson page B</b>Trace with me: numbered steps and a start dot</span></button><button class="lk" type="button" data-src="/media/look/p26.webp" data-cap="Lesson page C: My turn: trace, draw from the dots, then write alone (page 26)"><img src="/media/look/p26.webp" loading="lazy" width="1000" height="1294" alt="Page 26 of the book: Lesson page C. My turn: trace, draw from the dots, then write alone"><span><b>Lesson page C</b>My turn: trace, draw from the dots, then write alone</span></button><button class="lk" type="button" data-src="/media/look/p27.webp" data-cap="Lesson page D: Word and play: a picture word, a game and talk time (page 27)"><img src="/media/look/p27.webp" loading="lazy" width="1000" height="1294" alt="Page 27 of the book: Lesson page D. Word and play: a picture word, a game and talk time"><span><b>Lesson page D</b>Word and play: a picture word, a game and talk time</span></button><button class="lk" type="button" data-src="/media/look/p37.webp" data-cap="Review: “Show what you know” with the “I can” star chart (page 37)"><img src="/media/look/p37.webp" loading="lazy" width="1000" height="1294" alt="Page 37 of the book: Review. “Show what you know” with the “I can” star chart"><span><b>Review</b>“Show what you know” with the “I can” star chart</span></button><button class="lk" type="button" data-src="/media/look/p7.webp" data-cap="Parent Guide: How Arabic writing works, in plain English (page 7)"><img src="/media/look/p7.webp" loading="lazy" width="1000" height="1294" alt="Page 7 of the book: Parent Guide. How Arabic writing works, in plain English"><span><b>Parent Guide</b>How Arabic writing works, in plain English</span></button><button class="lk" type="button" data-src="/media/look/p13.webp" data-cap="Getting ready: The Alphabet Train: colour a carriage per letter (page 13)"><img src="/media/look/p13.webp" loading="lazy" width="1000" height="1294" alt="Page 13 of the book: Getting ready. The Alphabet Train: colour a carriage per letter"><span><b>Getting ready</b>The Alphabet Train: colour a carriage per letter</span></button></div>
+</div></section>
+<dialog id="lookbox" aria-label="Book page"><button type="button" class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
 <section class="band real" id="real"><div class="wrap">
 <span class="kick">Real pages · real progress</span>
@@ -337,6 +354,10 @@ if (!CONFIG.stripeLive) {
   for (const id of ["buyTop","buyBottom","buyOrder"]) document.getElementById(id).textContent = "Reserve at $15.99";
   document.getElementById("buyBar").textContent = "Reserve";
 }
+/* look inside lightbox */
+(function(){const d=document.getElementById("lookbox");if(!d||!d.showModal)return;const im=d.querySelector("img"),cp=d.querySelector("p");
+document.querySelectorAll(".lk").forEach(b=>b.addEventListener("click",()=>{im.src=b.dataset.src;im.alt=b.querySelector("img").alt;cp.textContent=b.dataset.cap;d.showModal()}));
+d.querySelector(".x").addEventListener("click",()=>d.close());d.addEventListener("click",e=>{if(e.target===d)d.close()});})();
 /* mobile buy bar: show after the hero button scrolls away, hide over the order and contact sections */
 (function(){const bar=document.getElementById("buybar"),top=document.getElementById("buyTop"),ends=[...document.querySelectorAll("#order,footer")];
 const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
