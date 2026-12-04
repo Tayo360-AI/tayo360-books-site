@@ -92,6 +92,17 @@ body{padding-bottom:72px}body:has(.buybar.show) .wa{bottom:86px}}
 #lookbox img{display:block;max-width:100%;max-height:82vh;margin:auto}
 #lookbox p{text-align:center;font-size:14px;margin-top:8px;color:#4b5b4f}
 #lookbox .x{position:absolute;top:6px;right:10px;border:0;background:#1b5e20;color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+.herostage{position:relative;padding:0 0 150px 0}
+.herostage .vid{border-radius:18px}
+.herostage .snd{position:absolute;right:12px;top:12px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 13px Poppins,sans-serif;padding:8px 14px;cursor:pointer}
+.herostage .vtag{position:absolute;left:12px;top:12px;background:var(--amber);color:#1b1b1b;font:700 12px Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.cover3d.mini{position:absolute;left:0;bottom:0;padding:0;z-index:2}
+.cover3d.mini .book{width:clamp(120px,13vw,170px)}
+.herostage .vid{margin-left:40px}
+.vidwrap.notes-only{grid-template-columns:minmax(0,1fr)}
+.vidwrap.notes-only .vidnote{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.herostage .vtag{display:none}.herostage .snd{font-size:12px;padding:6px 11px;top:8px;right:8px}.herostage{padding:0 0 130px 0}.herostage .vid{margin-left:0}.cover3d.mini{left:8px}.cover3d.mini .book{width:115px}.vidwrap.notes-only .vidnote{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vidwrap.notes-only .vidnote{grid-template-columns:minmax(0,1fr)}}
 /* sections */
 .alt{background:var(--paper)}
 .lead{font-size:18px;color:var(--soft);max-width:62ch}
@@ -209,8 +220,11 @@ footer h3{color:#fff;font-size:16px}footer a{color:#fff}
 </div>
 <p class="note" id="payNote">Secure checkout by Stripe · card, Apple Pay or Google Pay · US shipping $4.99 or free local pickup in Minnesota.</p>
 </div>
-<div class="fig cover3d">
-<div class="book"><img src="/media/cover-front.webp" width="900" height="1165" alt="Front cover of Zainah and Laila’s Arabic Journey: Zainah and her little sister Laila holding hands beside stepping stones with Arabic letters" fetchpriority="high"></div>
+<div class="fig herostage">
+<div class="vid" id="vidbox"><video id="heroVid" playsinline muted loop preload="metadata" poster="/media/real-work-poster.jpg" aria-label="Real practice: children tracing, colouring and reviewing letters in Zainah and Laila’s Arabic Journey"><source src="/media/real-work.mp4" type="video/mp4"></video>
+<button type="button" class="snd" id="sndBtn" aria-label="Turn sound on">🔇 Tap for sound</button>
+<span class="vtag">Real practice · real pages</span></div>
+<div class="cover3d mini"><div class="book"><img src="/media/cover-front.webp" width="900" height="1165" alt="Front cover of Zainah and Laila’s Arabic Journey" fetchpriority="high"></div></div>
 </div>
 </div>
 </section>
@@ -231,9 +245,8 @@ footer h3{color:#fff;font-size:16px}footer a{color:#fff}
 <section class="band real" id="real"><div class="wrap">
 <span class="kick">Real pages · real progress</span>
 <h2>See it in a real class</h2>
-<p class="lead">These are genuine pages from children using the book at home and in class. No staging, just pencils, crayons and steady progress.</p>
-<div class="vidwrap">
-<div class="vid" id="vidbox"><video controls playsinline preload="none" poster="/media/real-work-poster.jpg" aria-label="Zainah and Laila’s Arabic Journey in use: tracing, colouring and review pages"><source src="/media/real-work.mp4" type="video/mp4"></video></div>
+<p class="lead">These are genuine pages from children using the book at home and in class. No staging, just pencils, crayons and steady progress. (The video at the top of the page shows them in action.)</p>
+<div class="vidwrap notes-only">
 <ul class="vidnote">
 <li><b>1</b><span><strong>Their name, their book.</strong> Children start by making the book their own.</span></li>
 <li><b>2</b><span><strong>Trace, then write.</strong> Numbered strokes and a start dot for every letter.</span></li>
@@ -354,6 +367,11 @@ if (!CONFIG.stripeLive) {
   for (const id of ["buyTop","buyBottom","buyOrder"]) document.getElementById(id).textContent = "Reserve at $15.99";
   document.getElementById("buyBar").textContent = "Reserve";
 }
+/* hero video: plays silently, tap for sound */
+(function(){const v=document.getElementById("heroVid"),b=document.getElementById("sndBtn");if(!v||!b)return;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){v.autoplay=true;v.play().catch(()=>{})}
+b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}b.textContent=v.muted?"🔇 Tap for sound":"🔊 Sound on";b.setAttribute("aria-label",v.muted?"Turn sound on":"Turn sound off")});
+v.addEventListener("click",()=>{v.paused?v.play():v.pause()});})();
 /* look inside lightbox */
 (function(){const d=document.getElementById("lookbox");if(!d||!d.showModal)return;const im=d.querySelector("img"),cp=d.querySelector("p");
 document.querySelectorAll(".lk").forEach(b=>b.addEventListener("click",()=>{im.src=b.dataset.src;im.alt=b.querySelector("img").alt;cp.textContent=b.dataset.cap;d.showModal()}));
