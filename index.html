@@ -79,7 +79,7 @@ header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
 .cover3d img{display:block;width:100%;height:auto;border-radius:4px 10px 10px 4px}
 .buybar{display:none}
 @media(max-width:900px){.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0f3d14;color:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s}
-.buybar.show{transform:none}.buybar .t{font:600 14px Poppins,sans-serif;line-height:1.25}.buybar .t b{display:block;font-size:18px;color:#f9a825}
+.buybar.show{transform:none}.buybar .t{font:600 14px Poppins,sans-serif;line-height:1.25;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.buybar .t b{display:block;font-size:18px;color:#f9a825}
 .buybar a{background:#f9a825;color:#1b1b1b;font:700 15px Poppins,sans-serif;padding:12px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
 body{padding-bottom:72px}body:has(.buybar.show) .wa{bottom:86px}}
 .lookgrid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin-top:22px}
@@ -94,14 +94,14 @@ body{padding-bottom:72px}body:has(.buybar.show) .wa{bottom:86px}}
 #lookbox .x{position:absolute;top:6px;right:10px;border:0;background:#1b5e20;color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
 .herostage{position:relative;padding:0 0 245px 0}
 .herostage .vid{border-radius:18px}
-.herostage .snd{position:absolute;right:12px;top:12px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 13px Poppins,sans-serif;padding:8px 14px;cursor:pointer}
+.herostage .snd{position:absolute;right:12px;top:12px;min-height:40px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 13px Poppins,sans-serif;padding:8px 14px;cursor:pointer}
 .herostage .vtag{position:absolute;left:12px;top:12px;background:var(--amber);color:#1b1b1b;font:700 12px Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
 .cover3d.mini{position:absolute;left:0;bottom:0;padding:0;z-index:2}
 .cover3d.mini .book{width:clamp(180px,18vw,250px)}
 .herostage .vid{margin-left:150px}
 .vidwrap.notes-only{grid-template-columns:minmax(0,1fr)}
 .vidwrap.notes-only .vidnote{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-@media(max-width:900px){.herostage .vtag{display:none}.herostage .snd{font-size:12px;padding:6px 11px;top:8px;right:8px}.herostage{padding:0 0 175px 0}.herostage .vid{margin-left:0}.cover3d.mini{left:8px}.cover3d.mini .book{width:160px}.vidwrap.notes-only .vidnote{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.herostage .vtag{display:none}.herostage .snd{font-size:13px;padding:8px 12px;top:8px;right:8px}.herostage{padding:0;display:flex;flex-direction:column;align-items:center;gap:26px}.herostage .vid{margin-left:0;width:100%}.cover3d.mini{position:static;padding:4px 0 8px}.cover3d.mini .book{width:min(240px,62vw)}.vidwrap.notes-only .vidnote{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.vidwrap.notes-only .vidnote{grid-template-columns:minmax(0,1fr)}}
 .menubtn{display:none}
 @media(max-width:900px){.menubtn{display:flex;flex-direction:column;justify-content:center;gap:5px;margin-left:auto;width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.1);cursor:pointer;padding:0 11px}
@@ -111,6 +111,7 @@ header.open .menubtn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)
 .nav nav{display:none!important;width:100%;margin-left:0;flex-direction:column;gap:0;padding:6px 0 10px}
 header.open .nav nav{display:flex!important}
 .nav nav a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.1);font-size:17px}}
+@media(min-width:601px) and (max-width:900px){.books{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 /* sections */
 .alt{background:var(--paper)}
 .lead{font-size:18px;color:var(--soft);max-width:62ch}
