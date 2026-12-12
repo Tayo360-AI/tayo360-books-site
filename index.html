@@ -142,6 +142,21 @@ th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
 th{background:var(--green);color:#fff;font:600 15px Poppins,sans-serif}
 td.n{text-align:right;font:700 18px Poppins,sans-serif;white-space:nowrap}
 tr:last-child td{border-bottom:0}
+/* full-width hero video */
+.hero.hv{padding-top:0}
+.hero.hv .bgletters{display:none}
+.herobg{position:relative;height:min(74vh,56.25vw);margin:0 calc(-1*max(5vw,16px)) clamp(28px,4vw,48px);background:#0a2e0f}
+.herobg video,.herobg iframe{width:100%;height:100%;object-fit:contain;display:block;border:0}
+.heroshade{display:none}
+.hero.hv .wrap{position:relative;z-index:1}
+.hero.hv #book{display:block}
+.hero.hv .hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero.hv .hgrid h1{margin-bottom:10px}
+.hero.hv .buybox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:clamp(20px,2.4vw,32px)}
+.hero.hv .buybox .price{margin-top:0}
+.herosnd{position:absolute;right:20px;bottom:20px;z-index:2;min-height:42px;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:600 14px Poppins,sans-serif;padding:9px 16px;cursor:pointer;backdrop-filter:blur(4px)}
+.herosnd:hover{background:rgba(0,0,0,.8)}
+@media(max-width:900px){.herobg{height:auto;aspect-ratio:16/9;margin-bottom:26px}.hero.hv .hgrid{grid-template-columns:minmax(0,1fr);gap:20px}.hero.hv .buybox{background:none;border:0;padding:0}.herosnd{right:12px;bottom:12px;font-size:13px;min-height:38px;padding:8px 14px}}
 /* trust strip */
 .trust{background:var(--card);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 .trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:22px;padding-bottom:22px}
@@ -237,28 +252,24 @@ footer h3{color:#fff;font-size:16px}footer a{color:#fff}
 <nav aria-label="Main" id="mainNav"><a href="#book">The book</a><a href="#inside">Inside</a><a href="#real">Real work</a><a href="#schools">Schools</a><a href="#order">Order</a><a href="#more">More books</a><a href="#faq">FAQ</a><a href="#contact-form">Contact</a></nav>
 </div></header>
 
-<section class="band hero" id="top">
+<section class="band hero hv" id="top">
+<div class="herobg" id="vidbox"><video id="heroVid" playsinline muted loop preload="metadata" poster="/media/real-work-poster.jpg" aria-label="Real practice: children tracing, colouring and reviewing letters in Zainah and Laila’s Arabic Journey"><source src="/media/real-work.mp4" type="video/mp4"></video><button type="button" class="snd herosnd" id="sndBtn" aria-label="Turn sound on">🔇 Tap for sound</button></div><div class="heroshade" aria-hidden="true"></div>
 <div class="bgletters" aria-hidden="true">ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي</div>
 <div class="wrap" id="book" style="position:relative">
-<div>
+<div class="hgrid"><div>
 <span class="pill">LAUNCH PRICE UNTIL 31 DECEMBER</span>
 <div class="ar t">رِحْلَةُ زَيْنَةَ وَلَيْلَى</div>
 <h1>Zainah and Laila’s Arabic Journey</h1>
 <div class="sub">A First Arabic Handwriting and Colouring Book</div>
 <div class="by">Written and developed by Abdulhakim Sheik</div>
+</div><div class="buybox">
 <div class="price"><b>$15.99</b><s>$18.99</s><span>166 pages · 8.5 × 11 in</span></div>
 <div class="ctas">
 <a class="btn primary" id="buyTop" href="#">Buy now – $15.99</a>
 <a class="btn ghost" href="#look">Look inside</a>
 </div>
 <p class="note" id="payNote">Secure checkout by Stripe · card, Apple Pay or Google Pay · US shipping $4.99 or free local pickup in Minnesota.</p>
-</div>
-<div class="fig herostage">
-<div class="vid" id="vidbox"><video id="heroVid" playsinline muted loop preload="metadata" poster="/media/real-work-poster.jpg" aria-label="Real practice: children tracing, colouring and reviewing letters in Zainah and Laila’s Arabic Journey"><source src="/media/real-work.mp4" type="video/mp4"></video>
-<button type="button" class="snd" id="sndBtn" aria-label="Turn sound on">🔇 Tap for sound</button>
-<span class="vtag">Real practice · real pages</span></div>
-<div class="cover3d mini"><div class="book"><img src="/media/cover-front.webp" width="900" height="1165" alt="Front cover of Zainah and Laila’s Arabic Journey" fetchpriority="high"></div></div>
-</div>
+</div></div>
 </div>
 </section>
 
