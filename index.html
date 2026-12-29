@@ -510,8 +510,8 @@ const tiers = [["Single copy (launch price, until 31 Dec)","$15.99"],["Single co
 document.getElementById("tiers").innerHTML = tiers.map(t=>`<tr><td>${t[0]}</td><td class="n">${t[1]}</td></tr>`).join("");
 const books = [
   {t:"Zainah and Laila’s Arabic Journey",s:"A First Arabic Handwriting and Colouring Book",img:"/media/cover-front.webp",bg:"linear-gradient(135deg,#0f3d14,#2e7d32)",l:"Order now",h:"#book"},
-  {t:"Understanding Boundaries",s:"Learning Respect, Personal Space, and Safe Choices. Five gentle stories with lessons and activities, for ages 4–9.",img:"/media/books/understanding-boundaries.webp",bg:"linear-gradient(135deg,#1f7f86,#7cc9cf)",l:"Ask about this book",h:"mailto:info@tayo360.com?subject=Understanding%20Boundaries"},
-  {t:"Somali Animals Coloring Book",s:"27 animals to colour, named in Somali and English, for ages 4–9.",img:"/media/books/somali-animals.webp",bg:"linear-gradient(135deg,#1c6fb5,#8ccf4d)",l:"Ask about this book",h:"mailto:info@tayo360.com?subject=Somali%20Animals%20Coloring%20Book"}
+  {t:"Understanding Boundaries",s:"Learning Respect, Personal Space, and Safe Choices. Five gentle stories with lessons and activities, for ages 4–9.",img:"/media/books/understanding-boundaries.webp",bg:"linear-gradient(135deg,#1f7f86,#7cc9cf)",l:"Contact us",h:"#contact-form"},
+  {t:"Somali Animals Coloring Book",s:"27 animals to colour, named in Somali and English, for ages 4–9.",img:"/media/books/somali-animals.webp",bg:"linear-gradient(135deg,#1c6fb5,#8ccf4d)",l:"Contact us",h:"#contact-form"}
 ];
 document.getElementById("books").innerHTML = books.map(b=>`<div class="book"><div class="cv" style="background:${b.bg}"><i class="pt"></i>${b.img?`<img src="${b.img}" alt="Cover of ${b.t}" loading="lazy">`:`<span>${b.t}</span>`}</div><div class="bd"><h3>${b.t}</h3><p>${b.s}</p><a href="${b.h}">${b.l} →</a></div></div>`).join("");
 if (CONFIG.youtubeId) document.getElementById("vidbox").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${CONFIG.youtubeId}?rel=0" title="Zainah and Laila’s Arabic Journey in use" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
